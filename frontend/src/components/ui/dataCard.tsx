@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
+import { buttonVariants } from "@/components/ui/button"
 
-import { Progress } from "@/components/ui/progress";
+import { Progress } from "@/components/ui/progress"
 import {
   Card,
   CardContent,
@@ -9,7 +10,8 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { IconAlertTriangle, IconHistory } from "@tabler/icons-react"
+import { Button } from "@base-ui/react"
 
 const textColourClasses: Record<string, string> = {
   purple: "text-purple-500",
@@ -22,7 +24,7 @@ const textColourClasses: Record<string, string> = {
   red: "text-red-500",
   maroon: "text-red-900",
   black: "text-black",
-};
+}
 
 const progressColourClasses: Record<string, string> = {
   purple: "bg-purple-500",
@@ -35,26 +37,65 @@ const progressColourClasses: Record<string, string> = {
   red: "bg-red-500",
   maroon: "bg-red-900",
   black: "bg-black",
-};
+}
 
-export default function DataCard({ Icon, sensor, value, unit, progress, desc, colour, isWarning, doubleWidth = false }: { Icon: ReactNode; sensor: string; value: number; unit: string; progress: number; desc: string; colour: string; isWarning: boolean; doubleWidth?: boolean }) {
+export default function DataCard({
+  Icon,
+  sensor,
+  value,
+  unit,
+  progress,
+  desc,
+  colour,
+  isWarning,
+  doubleWidth = false,
+}: {
+  Icon: ReactNode
+  sensor: string
+  value: number
+  unit: string
+  progress: number
+  desc: string
+  colour: string
+  isWarning: boolean
+  doubleWidth?: boolean
+}) {
   return (
-    <Card className={`w-full md:w-[250px] m-2 ${(isWarning == true) && " bg-orange-200"}`}>
-        <CardHeader>
-            <CardTitle>{(isWarning == true) ? <IconAlertTriangle className="inline" /> : Icon} {sensor}</CardTitle>
-        </CardHeader>
-        <CardContent>
-            <p className={`text-center text-lg ${textColourClasses[colour] ?? "text-black"}`}>{desc}</p>
-            <h1 className={`text-5xl font-semibold font-heading text-center ${textColourClasses[colour] ?? "text-black"}`}>{value}</h1>
-            <p className="text-center">{unit}</p>
-        </CardContent>
-        <CardFooter>
-            <Progress
-              value={progress}
-              className="w-full"
-              indicatorClassName={progressColourClasses[colour] ?? "bg-primary"}
-            />
-        </CardFooter>
+    <Card
+      className={`m-2 w-full md:w-[250px] ${isWarning == true && "bg-orange-200"}`}
+    >
+      <CardHeader>
+        <CardTitle>
+          {isWarning == true ? <IconAlertTriangle className="inline" /> : Icon}
+          {sensor}
+          <a
+            href={sensor.startsWith("Precipitation") ? "/sensor/precipitation" : "/sensor/" + sensor.toLowerCase().replace(" ", "_")}
+            className={buttonVariants({ variant: "outline" }) + " float-right"}
+          >
+            <IconHistory />
+          </a>
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p
+          className={`text-center text-lg ${textColourClasses[colour] ?? "text-black"}`}
+        >
+          {desc}
+        </p>
+        <h1
+          className={`text-center font-heading text-5xl font-semibold ${textColourClasses[colour] ?? "text-black"}`}
+        >
+          {value}
+        </h1>
+        <p className="text-center">{unit}</p>
+      </CardContent>
+      <CardFooter>
+        <Progress
+          value={progress}
+          className="w-full"
+          indicatorClassName={progressColourClasses[colour] ?? "bg-primary"}
+        />
+      </CardFooter>
     </Card>
-  );
+  )
 }

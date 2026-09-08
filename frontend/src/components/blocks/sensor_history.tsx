@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Chart, type AxisOptions } from "react-charts";
+import { Spinner } from "../ui/spinner";
 
 import { get_connection_host } from "@/scripts/station_connection.js";
 
@@ -128,9 +129,8 @@ export default function SensorHistory({ sensor }: AreaChartProps) {
 
   return (
     <section className="mx-auto my-6 w-full max-w-3xl">
-      <h2 className="mb-2 text-xl font-semibold">{sensor} — last hour</h2>
       {isLoading ? (
-        <p role="status">Loading sensor history...</p>
+        <p role="status"><Spinner className="inline size-5" role="status" /> Fetching data...</p>
       ) : errorMessage ? (
         <p role="alert">Unable to load sensor history: {errorMessage}</p>
       ) : graphData.length === 0 ? (

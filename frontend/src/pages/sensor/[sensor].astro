@@ -18,7 +18,7 @@ export function getStaticPaths() {
 const { sensor } = Astro.params;
 ---
 
-<Layout title={sensor}>
+<Layout title={sensor + " - last hour"}>
   <h1 class="text-5xl text-center font-heading">{sensor} history</h1>
 
   <AreaChart sensor={sensor} client:load />
