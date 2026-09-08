@@ -28,4 +28,10 @@ You will need:
 - PostGres
 - All Python packages in `requirements.txt`
 
-If running in prod: don't forget to change `data_collector.py` to use the module `weatherhat` instead of `weatherhat_simulator`.
+If running in prod: don't forget to change `data_collector.py` to use the module `weatherhat` instead of `weatherhat_simulator`, and change the logs directory back.
+
+### Running
+
+To start the backend server, start redis, run `fastapi run server.py` and `python3 data_collector.py`
+
+To run the UI, it's `npm run dev`.

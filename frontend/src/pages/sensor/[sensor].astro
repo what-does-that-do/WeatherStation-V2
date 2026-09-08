@@ -1,0 +1,25 @@
+---
+import Layout from "@/layouts/main.astro"
+import AreaChart from "@/components/blocks/area_chart"
+
+export function getStaticPaths() {
+  return [
+    { params: { sensor: "temperature" }},
+    { params: { sensor: "wind_speed" }},
+    { params: { sensor: "wind_gust" }},
+    { params: { sensor: "wind_direction" }},
+    { params: { sensor: "humidity" }},
+    { params: { sensor: "precipitation" }},
+    { params: { sensor: "pressure" }},
+    { params: { sensor: "dew_point" }}
+  ];
+}
+
+const { sensor } = Astro.params;
+---
+
+<Layout title={sensor}>
+  <h1 class="text-5xl text-center font-heading">{sensor} history</h1>
+
+  <AreaChart sensor={sensor} client:load />
+</Layout>
