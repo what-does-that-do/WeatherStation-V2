@@ -1,5 +1,5 @@
 import asyncio
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import StreamingResponse, FileResponse
 import redis.asyncio as aioredis
 from fastapi.middleware.cors import CORSMiddleware
@@ -31,6 +31,14 @@ db = Database(user="server", logger=log)
 async def index():
     log.info("Request to /")
     return "WeatherStation API"
+
+@app.get("/export/{sensor}")
+def export_sensor(sensor: str, hours: int = Query(default=1, gt=0)):
+    log.info(f"Request to /export/{sensor} for the past {hours} hour(s)")
+    try:
+        return db.get_sensor_history(sensor, hours)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Unknown sensor.")
 
 @app.get("/sse")
 async def sse_endpoint():
@@ -98,6 +106,7 @@ def export_excel(dateFrom: str, dateTo: str, sensors: str):
 
     log.info("Export success")
     return str(fpath.split("/")[-1])
+
 
 @app.get("/get_file/")
 def get_file(file: str):

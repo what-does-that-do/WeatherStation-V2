@@ -114,6 +114,38 @@ class Database:
             return gust
         return 0
 
+    def get_sensor_history(self, sensor: str, hours: int = 1) -> list[dict[str, object]]:
+        """Return timestamped readings for a sensor within the past number of hours."""
+        sensor_columns = {
+            "temperature": "temperature",
+            "wind_speed": "wind_speed",
+            "wind_gust": "wind_gust",
+            "wind_direction": "wind_direction",
+            "humidity": "humidity",
+            "pressure": "pressure",
+            "dew_point": "dew_point",
+        }
+        if sensor == "precipitation":
+            table = "pticks"
+            column = "precipitation"
+        elif sensor in sensor_columns:
+            table = "sensordata"
+            column = sensor_columns[sensor]
+        else:
+            raise ValueError(f"Unsupported sensor: {sensor}")
+
+        end_time = datetime.now()
+        start_time = end_time - timedelta(hours=hours)
+        self.cursor.execute(
+            f"SELECT timestamp, {column} FROM {table} "
+            "WHERE timestamp >= %s AND timestamp <= %s ORDER BY timestamp ASC",
+            (start_time, end_time),
+        )
+        return [
+            {"timestamp": timestamp.isoformat(), "value": value}
+            for timestamp, value in self.cursor.fetchall()
+        ]
+
     def get_weather_data(self, dateFrom: str, dateTo: str, sensors: list[str] ) -> dict[list[str]]:
         """Fetch weather data records between given dates. If dates not specified, just retrieve record for today.
 

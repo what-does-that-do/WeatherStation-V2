@@ -1,10 +1,10 @@
 import redis
 
 # USE weatherhat_simulator IN DEVELOPMENT
-# import weatherhat_simulator as weatherhat
+import weatherhat_simulator as weatherhat
 
 # USE weatherhat IN PROD
-import weatherhat
+# import weatherhat
 
 from datetime import datetime
 from time import sleep
